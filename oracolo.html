@@ -472,13 +472,32 @@
     webLoading: false,
     useWebGrounding: false
   };
-  var db = null, sampleFn = null, dbMode = false, mcpFn = null;
+  var sampleFn = null;
 
-  var SOURCE_SERVERS = [
-    {server:"Exa", tool:"web_search_exa"},
-    {server:"Tavily", tool:"tavily_search"},
-    {server:"Firecrawl", tool:"firecrawl_search"}
-  ];
+  var SOURCE_SERVERS = ["Exa", "Tavily", "Firecrawl"];
+
+  var LS_KEY = "oracolo-standalone-state-v1";
+  function loadLocalState(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return false;
+      var saved = JSON.parse(raw);
+      if (saved && saved.projects && Object.keys(saved.projects).length){
+        state.projects = saved.projects;
+        state.signals = saved.signals || [];
+        state.activeProjectId = saved.activeProjectId && saved.projects[saved.activeProjectId] ? saved.activeProjectId : Object.keys(saved.projects)[0];
+        return true;
+      }
+    } catch(e){}
+    return false;
+  }
+  function persistLocalState(){
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        projects: state.projects, signals: state.signals, activeProjectId: state.activeProjectId
+      }));
+    } catch(e){}
+  }
 
   function activeProfile(){
     return state.projects[state.activeProjectId] || null;
@@ -707,35 +726,20 @@
     data.createdAt = new Date().toISOString();
     data.pinned = false;
     data.projectId = state.activeProjectId;
-    if (dbMode){
-      return db.collection("segnali").add(data).catch(function(e){
-        showNotice("Non sono riuscito a salvare il segnale (" + e.code + "). Resta visibile solo in questa scheda.", true);
-        data.id = uid();
-        state.signals.unshift(data);
-        render();
-      });
-    } else {
-      data.id = uid();
-      state.signals.unshift(data);
-      render();
-      return Promise.resolve();
-    }
+    data.id = uid();
+    state.signals.unshift(data);
+    render();
+    persistLocalState();
+    return Promise.resolve();
   }
   function togglePin(id, current){
-    if (dbMode){
-      db.doc("segnali/" + id).update({pinned: !current}).catch(function(){});
-    } else {
-      var s = state.signals.find(function(x){ return x.id === id; });
-      if (s){ s.pinned = !current; render(); }
-    }
+    var s = state.signals.find(function(x){ return x.id === id; });
+    if (s){ s.pinned = !current; render(); persistLocalState(); }
   }
   function deleteSignal(id){
-    if (dbMode){
-      db.doc("segnali/" + id).delete().catch(function(){});
-    } else {
-      state.signals = state.signals.filter(function(x){ return x.id !== id; });
-      render();
-    }
+    state.signals = state.signals.filter(function(x){ return x.id !== id; });
+    render();
+    persistLocalState();
   }
 
   // ============================================================
@@ -760,7 +764,7 @@
   function clearGhost(){ document.getElementById("ghost-slot").innerHTML = ""; }
 
   // ============================================================
-  // External sources — Exa, Tavily, Firecrawl via the mcp capability
+  // External sources — Exa, Tavily, Firecrawl via the /api/websearch function
   // ============================================================
   var LENS_EN = {
     sociale: "social and cultural",
@@ -774,61 +778,24 @@
     return null;
   }
 
-  function parseExaPayload(result){
-    var text = result && result.payload;
-    if (typeof text !== "string") { try { text = JSON.stringify(text); } catch(e){ text = String(text||""); } }
-    var out = [];
-    text.split(/\n\n---\n\n/).forEach(function(block){
-      var titleM = block.match(/^Title:\s*(.+)$/m);
-      var urlM = block.match(/^URL:\s*(.+)$/m);
-      var hiM = block.match(/Highlights:\s*([\s\S]*)/);
-      if (!titleM || !urlM) return;
-      var snippet = "";
-      if (hiM){
-        snippet = hiM[1].split("\n").map(function(l){ return l.replace(/^#+\s*/,"").trim(); }).filter(Boolean)[0] || "";
-      }
-      out.push({source:"Exa", title: titleM[1].trim(), url: urlM[1].trim(), snippet: snippet.slice(0,220)});
-    });
-    return out.slice(0,4);
-  }
-  function parseTavilyPayload(result){
-    var p = result && result.payload;
-    var arr = (p && p.results) || [];
-    return arr.slice(0,4).map(function(r){
-      return {source:"Tavily", title: r.title||"(senza titolo)", url: r.url||"", snippet: String(r.content||"").slice(0,220)};
-    });
-  }
-  function parseFirecrawlPayload(result){
-    var p = result && result.payload;
-    var arr = (p && p.data && p.data.web) || [];
-    return arr.slice(0,4).map(function(r){
-      return {source:"Firecrawl", title: r.title||"(senza titolo)", url: r.url||"", snippet: String(r.description||"").slice(0,220)};
-    });
-  }
-  var MCP_PARSERS = {Exa: parseExaPayload, Tavily: parseTavilyPayload, Firecrawl: parseFirecrawlPayload};
-
   function mcpErrorCopy(server, code){
     switch(code){
-      case "needs_reauth": return server + ": la connessione è scaduta, riconnettila in claude.ai → Impostazioni → Connettori.";
-      case "server_not_connected": return server + ": non è collegato al tuo account.";
-      case "selection_required": return server + ": hai più connettori con questo nome, sceglilo in claude.ai.";
-      case "blocked_by_policy": return server + ": bloccato dalle policy della tua organizzazione.";
-      case "approval_required": return server + ": richiede un'approvazione non ancora supportata qui.";
+      case "invalid_api_key": return server + ": la chiave API impostata su Netlify non è valida.";
       case "server_unavailable": return server + ": momentaneamente irraggiungibile, riprova tra poco.";
       default: return server + ": richiesta non riuscita (" + code + ").";
     }
   }
 
   function refreshMcpStatus(){
-    if (!mcpFn){ renderExtPanel(); return; }
-    mcpFn.listTools().then(function(res){
-      var byName = {};
-      (res.servers||[]).forEach(function(s){ byName[s.server] = true; });
-      state.mcpStatus = {
-        Exa: !!byName.Exa, Tavily: !!byName.Tavily, Firecrawl: !!byName.Firecrawl
-      };
-      renderExtPanel();
-    }).catch(function(){ state.mcpStatus = {Exa:true,Tavily:true,Firecrawl:true}; renderExtPanel(); });
+    fetch("/api/websearch", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({ping:true})})
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        state.mcpStatus = data.configured || {Exa:false, Tavily:false, Firecrawl:false};
+        renderExtPanel();
+      }).catch(function(){
+        state.mcpStatus = {Exa:false, Tavily:false, Firecrawl:false};
+        renderExtPanel();
+      });
   }
 
   function buildWebQuery(profile, lensKey, anchorKey){
@@ -838,27 +805,35 @@
 
   function fetchWebSignals(){
     var profile = activeProfile();
-    if (!mcpFn || !profile) return;
+    if (!profile) return;
     state.webLoading = true; renderExtPanel();
     var query = buildWebQuery(profile, state.lens, state.anchor);
     var objective = "Trovare segnali recenti, concreti e citabili (notizie, dati, casi reali) utili a radicare uno scenario futuro per un workshop di innovazione su \"" + profile.name + "\".";
-    var calls = [
-      mcpFn.callTool("Exa", "web_search_exa", {query: query, objective: objective, numResults: 4}).then(function(r){ return {ok:true, items: parseExaPayload(r)}; }).catch(function(e){ return {ok:false, server:"Exa", code: e.code}; }),
-      mcpFn.callTool("Tavily", "tavily_search", {query: query, search_depth:"advanced", max_results: 4}).then(function(r){ return {ok:true, items: parseTavilyPayload(r)}; }).catch(function(e){ return {ok:false, server:"Tavily", code: e.code}; }),
-      mcpFn.callTool("Firecrawl", "firecrawl_search", {query: query, objective: objective, limit: 4}).then(function(r){ return {ok:true, items: parseFirecrawlPayload(r)}; }).catch(function(e){ return {ok:false, server:"Firecrawl", code: e.code}; })
-    ];
-    Promise.all(calls).then(function(results){
-      state.webLoading = false;
-      var items = [];
-      var errors = [];
-      results.forEach(function(r){
-        if (r.ok) items = items.concat(r.items);
-        else errors.push(mcpErrorCopy(r.server, r.code));
+    fetch("/api/websearch", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({query: query, objective: objective})})
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        state.webLoading = false;
+        var items = [];
+        var errors = [];
+        var sources = data.sources || {};
+        Object.keys(sources).forEach(function(name){
+          var val = sources[name];
+          if (Array.isArray(val)){
+            val.forEach(function(hit){ items.push({source:name, title:hit.title, url:hit.url, snippet:hit.snippet}); });
+          } else if (val && val.error){
+            errors.push(mcpErrorCopy(name, val.error));
+          }
+        });
+        if (data.error === "no_sources_configured"){
+          errors.push("Nessuna fonte di ricerca web è ancora configurata su questo sito (manca una chiave API Exa, Tavily o Firecrawl su Netlify).");
+        }
+        state.webSignals = items;
+        state.useWebGrounding = items.length > 0;
+        renderExtPanel(errors);
+      }).catch(function(){
+        state.webLoading = false;
+        renderExtPanel(["Impossibile contattare il servizio di ricerca web."]);
       });
-      state.webSignals = items;
-      state.useWebGrounding = items.length > 0;
-      renderExtPanel(errors);
-    });
   }
 
   function renderExtPanel(errors){
@@ -868,17 +843,12 @@
     var resultsBox = document.getElementById("ext-results");
     statusBox.innerHTML = ""; actionBox.innerHTML = ""; resultsBox.innerHTML = "";
 
-    if (!mcpFn){
-      intro.textContent = "Collega Exa, Tavily o Firecrawl al tuo account claude.ai per portare segnali reali dal web dentro ogni scenario.";
-      SOURCE_SERVERS.forEach(function(s){ statusBox.appendChild(el("span", "src-tag", s.server)); });
-      return;
-    }
-    intro.textContent = "Porta segnali reali dal web dentro il prossimo scenario, dalle tue fonti collegate.";
-    SOURCE_SERVERS.forEach(function(s){
-      var known = state.mcpStatus && state.mcpStatus[s.server];
+    intro.textContent = "Porta segnali reali dal web dentro il prossimo scenario, dalle fonti configurate su questo sito.";
+    SOURCE_SERVERS.forEach(function(name){
+      var known = state.mcpStatus && state.mcpStatus[name];
       var tag = el("span", "src-tag" + (known ? " ok" : ""));
       tag.appendChild(el("span","dot"));
-      tag.appendChild(document.createTextNode(s.server));
+      tag.appendChild(document.createTextNode(name));
       statusBox.appendChild(tag);
     });
 
@@ -975,27 +945,20 @@
 
   function handleSampleError(e){
     switch(e.code){
-      case "not_granted":
-        sampleFn = null; showNotice("Hai scelto di non usare Claude in questa pagina: la generazione assistita resta disattivata per questa sessione. Puoi comunque aggiungere segnali a mano.", true);
+      case "missing_api_key":
+        showNotice("La generazione AI non è ancora configurata su questo sito (manca la chiave API Anthropic su Netlify). Puoi comunque aggiungere segnali a mano.", true);
         break;
-      case "sampling_disabled":
-      case "not_declared":
-      case "capability_disabled":
-      case "capability_removed":
-        sampleFn = null; showNotice("La generazione assistita da Claude non è disponibile qui. Puoi comunque aggiungere segnali a mano.", true);
+      case "invalid_api_key":
+        showNotice("La chiave API Anthropic impostata su Netlify non è valida. Puoi comunque aggiungere segnali a mano.", true);
         break;
       case "rate_limited":
         showNotice("Troppe richieste ravvicinate — riprova tra qualche secondo.", true); break;
       case "invalid_json":
         showNotice("La risposta non era nel formato atteso. Riprova a generare.", true); break;
-      case "refused":
-        showNotice("Claude ha declinato questa combinazione. Prova un'altra lente o un altro ancoraggio.", true); break;
-      case "empty_completion":
-        showNotice("Nessuna risposta generata. Prova a semplificare la domanda per l'oracolo.", true); break;
-      case "cancelled":
-        break;
       case "prompt_too_large":
         showNotice("La domanda per l'oracolo è troppo lunga: accorciala.", true); break;
+      case "network_error":
+        showNotice("Non riesco a contattare il servizio di generazione. Riprova tra poco.", true); break;
       default:
         showNotice("Problema temporaneo nel generare il segnale. Riprova.", true);
     }
@@ -1101,30 +1064,21 @@
   document.getElementById("btn-synth").addEventListener("click", runSynthesis);
 
   // ============================================================
-  // Project store (db capability, or local fallback)
+  // Project store (local, per-browser)
   // ============================================================
   function saveProjectToStore(profile, isNew){
-    if (dbMode){
-      if (isNew) return db.collection("progetti").doc(profile.id).set(profile);
-      return db.doc("progetti/" + profile.id).set(profile);
-    } else {
-      state.projects[profile.id] = profile;
-      return Promise.resolve();
-    }
+    state.projects[profile.id] = profile;
+    persistLocalState();
+    return Promise.resolve();
   }
   function deleteProjectFromStore(id){
-    if (dbMode){
-      return db.doc("progetti/" + id).delete();
-    } else {
-      delete state.projects[id];
-      return Promise.resolve();
-    }
+    delete state.projects[id];
+    persistLocalState();
+    return Promise.resolve();
   }
   function setActiveProjectStore(id){
     state.activeProjectId = id;
-    if (dbMode){
-      db.doc("meta/attivo").set({projectId:id}).catch(function(){});
-    }
+    persistLocalState();
     state.anchor = "vision";
     refreshAnchorUI();
     render();
@@ -1307,77 +1261,47 @@
     render();
   }
 
-  function init(){
-    renderExtPanel();
-    if (!window.claude || typeof window.claude.use !== "function"){
-      localFallbackInit();
-      showNotice("Versione dimostrativa: la generazione guidata dall’AI, il salvataggio condiviso dei segnali e la ricerca live dal web sono attivi nella versione dell'Oracolo aperta su Claude. Qui puoi leggere gli esempi e aggiungerne di tuoi a mano.", true);
-      return;
+  function makeSampleFn(){
+    function callApi(prompt, mode){
+      return fetch("/api/generate", {
+        method: "POST",
+        headers: {"content-type":"application/json"},
+        body: JSON.stringify({prompt: prompt, mode: mode})
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(body){
+          if (!r.ok || body.error){
+            var err = new Error(body.error || "upstream_error");
+            err.code = body.error || "upstream_error";
+            throw err;
+          }
+          return body.data;
+        });
+      }, function(){
+        var err = new Error("network_error");
+        err.code = "network_error";
+        throw err;
+      });
     }
-    Promise.all([
-      window.claude.use("db").catch(function(){ return null; }),
-      window.claude.use("sample").catch(function(){ return null; }),
-      window.claude.use("mcp").catch(function(){ return null; })
-    ]).then(function(res){
-      db = res[0]; sampleFn = res[1]; mcpFn = res[2];
-      dbMode = !!db;
+    var fn = function(prompt){
+      return callApi(prompt, "text").then(function(data){ return {text: (data && data.text) || ""}; });
+    };
+    fn.json = function(prompt){
+      return callApi(prompt, "json");
+    };
+    return fn;
+  }
 
-      if (!sampleFn){
-        showNotice("La generazione assistita da Claude non è ancora attiva in questa vista. Puoi comunque aggiungere segnali a mano.", true);
-      }
-      refreshMcpStatus();
-
-      if (!dbMode){
-        localFallbackInit();
-        return;
-      }
-
-      var seedDone = false;
-      function maybeSeed(projectsEmpty){
-        if (seedDone) return;
-        seedDone = true;
-        if (!projectsEmpty) return;
-        db.doc("meta/progetti_seed").get().then(function(flag){
-          if (flag.exists) return;
-          db.doc("meta/progetti_seed").set({done:true});
-          var p = defaultThriveHub();
-          db.collection("progetti").doc(p.id).set(p).then(function(){
-            db.doc("meta/attivo").set({projectId:p.id});
-          });
-        }).catch(function(){});
-      }
-
-      db.collection("progetti").onSnapshot(function(snap){
-        var map = {};
-        snap.docs.forEach(function(d){ var v=d.data()||{}; v.id=d.id; map[d.id]=v; });
-        state.projects = map;
-        maybeSeed(snap.empty);
-        if (!state.activeProjectId && Object.keys(map).length){
-          state.activeProjectId = map["thrive-hub"] ? "thrive-hub" : Object.keys(map)[0];
-        }
-        refreshAnchorUI();
-        render();
-      }, function(err){
-        showNotice("Non riesco a leggere i progetti condivisi (" + err.code + "): uso una copia locale.", true);
-        localFallbackInit();
-      });
-
-      db.doc("meta/attivo").onSnapshot(function(snap){
-        var data = snap.data();
-        if (data && data.projectId && state.projects[data.projectId]){
-          state.activeProjectId = data.projectId;
-          refreshAnchorUI();
-          render();
-        }
-      });
-
-      db.collection("segnali").orderBy("createdAt","desc").limit(500).onSnapshot(function(snap){
-        state.signals = snap.docs.map(function(d){ var v=d.data()||{}; v.id=d.id; return v; });
-        render();
-      }, function(err){
-        showNotice("I segnali non verranno salvati in modo condiviso in questa vista (" + err.code + "): restano visibili solo qui.", true);
-      });
-    });
+  function init(){
+    sampleFn = makeSampleFn();
+    refreshMcpStatus();
+    var restored = loadLocalState();
+    if (!restored){
+      localFallbackInit();
+    } else {
+      refreshAnchorUI();
+      render();
+    }
+    showNotice("I segnali restano salvati solo su questo browser: non sono condivisi con altri visitatori della pagina.", false);
   }
 
   render();
