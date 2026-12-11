@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Oracolo Futuroscopico: un oracolo di scenari sociali, tecnologici, antropologici ed economici per i workshop di innovazione del sistema Forma Futura.">
+<title>Oracolo Futuroscopico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@6..144,200..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#f3f2ee;
+    --surface:#ffffff;
+    --surface-2:#e9e7e0;
+    --ink:#111318;
+    --muted:#5a5f6b;
+    --faint:#8d9199;
+    --line:#dddedb;
+    --teal:#2340e0;
+    --teal-ink:#1a30ad;
+    --amber:#c2410c;
+    --amber-ink:#7c2d12;
+    --danger:#b42318;
+    --lens-sociale:#4f8f86;
+    --lens-tecnologico:#2340e0;
+    --lens-antropologico:#b2592a;
+    --lens-economico:#8a7420;
+    --shadow: 0 1px 2px rgba(17,19,24,.06), 0 8px 24px -12px rgba(17,19,24,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#15171c; --surface:#1b1e25; --surface-2:#242830; --ink:#f2f1ec;
+      --muted:#aab0bc; --faint:#7a7f8c; --line:#2c313b;
+      --teal:#6c87ff; --teal-ink:#c6d0ff; --amber:#e8793f; --amber-ink:#ffc9a0; --danger:#e0776a;
+      --lens-sociale:#6fb3a8; --lens-tecnologico:#6c87ff; --lens-antropologico:#e0885a; --lens-economico:#d2b84a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 28px -14px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#15171c; --surface:#1b1e25; --surface-2:#242830; --ink:#f2f1ec;
+    --muted:#aab0bc; --faint:#7a7f8c; --line:#2c313b;
+    --teal:#6c87ff; --teal-ink:#c6d0ff; --amber:#e8793f; --amber-ink:#ffc9a0; --danger:#e0776a;
+    --lens-sociale:#6fb3a8; --lens-tecnologico:#6c87ff; --lens-antropologico:#e0885a; --lens-economico:#d2b84a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 28px -14px rgba(0,0,0,.55);
+  }
+
+  *{box-sizing:border-box;}
+  body{background:var(--paper); color:var(--ink); font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:"Bricolage Grotesque", "Arial Narrow", Arial, sans-serif; font-weight:800; text-wrap:balance; margin:0;}
+  p{margin:0;}
+  button{font-family:inherit;}
+  ::selection{background:var(--teal); color:var(--surface);}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:28px 20px 80px;}
+
+  /* Header */
+  .hero{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; padding-bottom:18px; border-bottom:1px solid var(--line); margin-bottom:18px;}
+  .hero-mark{display:flex; align-items:center; gap:12px;}
+  .hero-mark svg{flex:none;}
+  .hero h1{font-size:clamp(48px,6.4vw,64px); font-weight:800; letter-spacing:-0.015em;}
+  .hero h1 .accent-word{color:var(--teal);}
+  .hero .sub{color:var(--muted); font-size:13.5px; margin-top:3px; max-width:56ch;}
+  .hero-stats{display:flex; gap:22px; font-family:"IBM Plex Mono", monospace;}
+  .stat{text-align:right;}
+  .stat b{display:block; font-size:22px; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:500;}
+  .stat span{font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint);}
+  .ff-credit{display:flex; align-items:center; gap:12px; font-size:22px; color:var(--faint); margin-bottom:12px;}
+  .ff-credit .ff-mark{width:24px; height:24px; flex:none; color:var(--ink);}
+  .ff-credit b{font-family:"Bricolage Grotesque", sans-serif; font-weight:800; color:var(--ink); font-size:23px;}
+  .ff-credit b .accent-word{color:var(--teal);}
+
+  .project-bar{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:24px;}
+  .project-switch{display:flex; align-items:center; gap:10px;}
+  .project-pill{display:flex; align-items:center; gap:8px; padding:7px 14px 7px 8px; border-radius:20px; background:var(--surface); border:1.5px solid var(--line);}
+  .project-pill .ico{width:22px; height:22px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; font-family:"Bricolage Grotesque",sans-serif;}
+  .project-pill b{font-size:13.5px; font-weight:600;}
+  .project-pill span{font-size:11px; color:var(--muted);}
+  .link-btn{background:none; border:none; color:var(--teal); font-size:12.5px; font-weight:600; cursor:pointer; padding:4px 2px; text-decoration:underline; text-underline-offset:2px;}
+  .link-btn:hover{color:var(--amber);}
+
+  /* Layout */
+  .layout{display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:start;}
+  @media (max-width:880px){ .layout{grid-template-columns:1fr;} .panel{position:static !important;} }
+
+  .panel{position:sticky; top:20px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:18px;}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field label{font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--teal); font-weight:600;}
+
+  .lens-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .lens-btn{display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:9px; border:1.5px solid var(--line); background:var(--surface); cursor:pointer; font-size:13px; font-weight:500; color:var(--ink); transition:border-color .15s, background .15s;}
+  .lens-btn .dot{width:9px; height:9px; border-radius:50%; flex:none;}
+  .lens-btn:hover{border-color:var(--faint);}
+  .lens-btn.active{border-color:var(--lens-color); background:color-mix(in srgb, var(--lens-color) 14%, var(--surface));}
+
+  .seg{display:flex; border:1.5px solid var(--line); border-radius:9px; overflow:hidden;}
+  .seg button{flex:1; padding:9px 6px; background:var(--surface); border:none; border-left:1px solid var(--line); font-size:12.5px; color:var(--muted); cursor:pointer; font-weight:500;}
+  .seg button:first-child{border-left:none;}
+  .seg button.active{background:var(--teal); color:var(--surface);}
+
+  select, textarea, input[type=text]{width:100%; border:1.5px solid var(--line); border-radius:9px; padding:9px 10px; font-size:13.5px; background:var(--surface); color:var(--ink); font-family:inherit;}
+  select:focus, textarea:focus, input:focus{outline:2px solid var(--teal); outline-offset:1px;}
+  textarea{resize:vertical; min-height:56px; line-height:1.4;}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; border-radius:8px; padding:11px 16px; font-size:13.5px; font-weight:600; cursor:pointer; transition:transform .08s, filter .15s;}
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{filter:brightness(1.08);}
+  .btn-ghost{background:transparent; color:var(--teal); border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--teal);}
+  .btn-sm{padding:7px 11px; font-size:12px; border-radius:6px;}
+  .btn-danger{background:transparent; color:var(--danger); border:1.5px solid var(--line);}
+  .btn-danger:hover{border-color:var(--danger);}
+  .btn:disabled{opacity:.5; cursor:not-allowed;}
+  .btn-row{display:flex; gap:8px;}
+  .btn-row .btn-primary{flex:1;}
+
+  .divider{height:1px; background:var(--line);}
+  .toggle-link{background:none; border:none; color:var(--muted); font-size:12.5px; text-decoration:underline; text-underline-offset:2px; cursor:pointer; padding:0; text-align:left;}
+  .toggle-link:hover{color:var(--teal);}
+
+  .manual-form{display:flex; flex-direction:column; gap:10px; padding-top:4px;}
+
+  .notice{font-size:12.5px; padding:9px 11px; border-radius:8px; background:var(--surface-2); color:var(--muted); border:1px solid var(--line); line-height:1.4;}
+  .notice.warn{color:var(--amber-ink); border-color:var(--amber);}
+
+  .ext-panel{border:1.5px dashed var(--line); border-radius:11px; padding:12px 13px; font-size:12px; color:var(--muted); line-height:1.5;}
+  .ext-panel b{color:var(--ink); display:block; font-size:12.5px; margin-bottom:3px;}
+  .ext-panel .src-row{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;}
+  .src-tag{font-family:"IBM Plex Mono", monospace; font-size:10px; padding:2px 8px; border-radius:12px; background:var(--surface-2); border:1px solid var(--line); color:var(--faint); display:inline-flex; align-items:center; gap:4px;}
+  .src-tag .dot{width:6px; height:6px; border-radius:50%; background:var(--faint); flex:none;}
+  .src-tag.ok .dot{background:var(--teal);}
+  .src-tag.ok{color:var(--teal-ink); border-color:var(--teal);}
+  .src-tag.bad .dot{background:var(--danger);}
+  .ext-check{display:flex; align-items:center; gap:7px; margin-top:8px; font-size:11.5px;}
+  .ext-check input{width:auto;}
+  .web-hit{border-top:1px solid var(--line); padding:9px 0; }
+  .web-hit:first-child{border-top:none; padding-top:10px;}
+  .web-hit .wh-head{display:flex; justify-content:space-between; gap:8px; align-items:baseline;}
+  .web-hit b{display:block; color:var(--ink); font-size:12.5px; font-weight:600; line-height:1.3;}
+  .web-hit .wh-src{font-family:"IBM Plex Mono", monospace; font-size:9.5px; color:var(--faint); flex:none;}
+  .web-hit p{font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.4;}
+  .web-hit a{font-size:10.5px; color:var(--teal); text-decoration:none; word-break:break-all;}
+  .web-hit a:hover{text-decoration:underline;}
+
+  /* Feed */
+  .feed-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:12px; flex-wrap:wrap;}
+  .tabs{display:flex; gap:6px;}
+  .tab{padding:7px 14px; border-radius:20px; border:1.5px solid var(--line); background:var(--surface); font-size:12.5px; font-weight:600; color:var(--muted); cursor:pointer;}
+  .tab.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .legend{display:flex; gap:12px; font-size:11.5px; color:var(--muted); flex-wrap:wrap;}
+  .legend span{display:inline-flex; align-items:center; gap:5px;}
+  .legend i{width:8px; height:8px; border-radius:50%; display:inline-block;}
+
+  .feed{display:flex; flex-direction:column; gap:14px;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:var(--shadow); position:relative;}
+  .card.example{border-style:dashed;}
+  .chips{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px;}
+  .chip{font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.03em; padding:3px 9px; border-radius:20px; background:var(--surface-2); color:var(--muted); display:inline-flex; align-items:center; gap:5px;}
+  .chip.lens{color:var(--surface); font-weight:600;}
+  .chip.example{background:var(--surface-2); color:var(--muted); font-weight:600; border:1px dashed var(--faint);}
+
+  .card h3{font-size:19px; font-weight:600; line-height:1.25; margin-bottom:8px;}
+  .card .scenario{font-size:14.5px; line-height:1.6; color:var(--ink); margin-bottom:14px;}
+  .room-q{border-left:3px solid var(--teal); padding:8px 0 8px 14px; margin-bottom:10px;}
+  .room-q .lbl{font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--faint); font-weight:600; display:block; margin-bottom:3px;}
+  .room-q p{font-family:"IBM Plex Sans", sans-serif; font-size:16px; font-style:italic; line-height:1.4; color:var(--ink);}
+  .tension{font-size:12.5px; color:var(--muted); line-height:1.5;}
+  .tension b{color:var(--ink); font-weight:600;}
+
+  .card-foot{display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:12px; border-top:1px solid var(--line);}
+  .meta-time{font-family:"IBM Plex Mono", monospace; font-size:10.5px; color:var(--faint);}
+  .card-actions{display:flex; gap:6px;}
+  .icon-btn{background:none; border:1.5px solid var(--line); border-radius:8px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--muted);}
+  .icon-btn:hover{border-color:var(--teal); color:var(--teal);}
+  .icon-btn.pinned{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+  .icon-btn.danger:hover{border-color:var(--danger); color:var(--danger);}
+
+  .ghost{background:var(--surface); border:1.5px dashed var(--faint); border-radius:14px; padding:18px 22px; display:flex; align-items:center; gap:12px;}
+  .ghost .pulse{width:8px; height:8px; border-radius:50%; background:var(--teal); animation:pulse 1.1s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.25;} 50%{opacity:1;}}
+  .ghost pre{font-family:"IBM Plex Mono", monospace; font-size:11.5px; color:var(--muted); white-space:pre-wrap; word-break:break-word; margin:0; max-height:120px; overflow:hidden;}
+
+  .empty{padding:40px 20px; text-align:center; color:var(--muted); font-size:13.5px; border:1.5px dashed var(--line); border-radius:14px;}
+
+  .synth-box{margin-top:22px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:20px 22px;}
+  .synth-box h4{font-size:15px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .synth-box p{font-size:14px; line-height:1.65; color:var(--ink); font-style:italic;}
+  .synth-box .btn{margin-top:12px;}
+
+  /* Modal */
+  .overlay{position:fixed; inset:0; background:rgba(10,14,12,.5); display:flex; align-items:flex-start; justify-content:center; padding:5vh 16px; z-index:50; overflow-y:auto;}
+  .overlay[hidden]{display:none;}
+  .modal{background:var(--surface); border-radius:16px; max-width:680px; width:100%; box-shadow:0 24px 60px -20px rgba(0,0,0,.4); margin-bottom:5vh;}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border-bottom:1px solid var(--line);}
+  .modal-head h3{font-size:18px;}
+  .modal-close{background:none; border:none; font-size:18px; cursor:pointer; color:var(--muted); width:30px; height:30px; border-radius:8px;}
+  .modal-close:hover{background:var(--surface-2);}
+  .modal-body{padding:22px 24px; display:flex; flex-direction:column; gap:16px; max-height:72vh; overflow-y:auto;}
+
+  .profile-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 15px; border:1.5px solid var(--line); border-radius:11px;}
+  .profile-row.active{border-color:var(--teal); background:color-mix(in srgb, var(--teal) 7%, var(--surface));}
+  .profile-row .info b{font-size:14px; display:block;}
+  .profile-row .info span{font-size:11.5px; color:var(--muted);}
+  .profile-row .row-actions{display:flex; gap:6px; flex-wrap:wrap;}
+
+  .group-card{border:1px solid var(--line); border-radius:11px; padding:14px;}
+  .group-card .gc-head{display:flex; gap:8px; margin-bottom:10px;}
+  .group-card .gc-head input{flex:1;}
+  .item-row{display:flex; gap:6px; margin-bottom:6px;}
+  .item-row input{flex:1;}
+  .item-row button{flex:none;}
+  .mini-x{width:30px; height:38px; border-radius:8px; border:1.5px solid var(--line); background:none; cursor:pointer; color:var(--muted);}
+  .mini-x:hover{border-color:var(--danger); color:var(--danger);}
+
+  .field-hint{font-size:11.5px; color:var(--faint); line-height:1.4;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-mark">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18.5" stroke="var(--ink)" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="11.5" stroke="var(--teal)" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="2.6" fill="var(--ink)"/>
+        <line x1="20" y1="1.5" x2="20" y2="7" stroke="var(--ink)" stroke-width="1.4"/>
+        <line x1="20" y1="33" x2="20" y2="38.5" stroke="var(--ink)" stroke-width="1.4"/>
+        <line x1="1.5" y1="20" x2="7" y2="20" stroke="var(--ink)" stroke-width="1.4"/>
+        <line x1="33" y1="20" x2="38.5" y2="20" stroke="var(--ink)" stroke-width="1.4"/>
+      </svg>
+      <div>
+        <div class="ff-credit">
+          <svg class="ff-mark" viewBox="-1 -1 110 115" aria-hidden="true" fill="currentColor"><path d="M106.97,30.69l.17,22.66c0,.22-.18.4-.39.4l-45.4.7c-.4,0-.55.53-.2.74l46.02,28.08c.19.12.25.36.13.55l-11.75,19.32c-.12.19-.36.25-.55.13l-50.39-30.66c-.2-.12-.46-.05-.57.17l-19.32,40.19c-.09.2-.33.28-.53.19L1.06,102.12s-.02-.01-.04-.02l-.83-.51c-.18-.11-.24-.33-.15-.51l21.8-45.53c.13-.27-.07-.58-.37-.57l-19.35.24c-.22,0-.4-.17-.4-.39l-.5-22.67c0-.08.02-.15.06-.22l.04-.06c.07-.12.2-.19.34-.19l31.56-.32c.15,0,.29-.09.36-.23L48.42.23c.09-.2.33-.28.53-.19l23.92,11.51c.2.09.28.33.19.53l-8.62,18.31c-.13.27.07.58.37.57l41.75-.66c.08,0,.15.02.21.06h0c.12.07.19.2.19.34h0,0Z"></path></svg>
+          <span>Un oracolo del sistema <b>Forma <span class="accent-word">Futura</span></b></span>
+        </div>
+        <h1>Oracolo <span class="accent-word">Futuroscopico</span></h1>
+        <p class="sub">Bussola per i "what if" di contesto — un oracolo, tutti i tuoi progetti di innovazione</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b id="stat-total">0</b><span>Segnali</span></div>
+      <div class="stat"><b id="stat-pinned">0</b><span>Fissati</span></div>
+    </div>
+  </header>
+
+  <div class="project-bar">
+    <div class="project-switch">
+      <div class="project-pill">
+        <span class="ico" id="project-ico">T</span>
+        <div>
+          <b id="project-name">—</b>
+          <span id="project-tagline"></span>
+        </div>
+      </div>
+      <button class="link-btn" id="btn-manage-projects">Cambia o gestisci progetti</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="panel" id="panel">
+      <div class="field">
+        <label>Lente di lettura</label>
+        <div class="lens-grid" id="lens-grid"></div>
+      </div>
+
+      <div class="field">
+        <label>Orizzonte temporale</label>
+        <div class="seg" id="horizon-seg"></div>
+      </div>
+
+      <div class="field">
+        <label>Ancoraggio al progetto</label>
+        <select id="anchor-select"></select>
+      </div>
+
+      <div class="field">
+        <label>Domanda per l'oracolo <span style="text-transform:none; font-weight:400; color:var(--faint);">(opzionale)</span></label>
+        <textarea id="custom-question" placeholder="Es. cosa succede se questo momento diventa completamente automatico?"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-generate">✦ Genera segnale</button>
+        <button class="btn btn-ghost" id="btn-surprise" title="Lente, orizzonte e ancoraggio casuali">🎲</button>
+      </div>
+
+      <div id="sample-notice"></div>
+
+      <div class="ext-panel" id="ext-panel">
+        <b>◐ Fonti esterne</b>
+        <div id="ext-intro">Verifico i tuoi connettori di ricerca…</div>
+        <div class="src-row" id="ext-status"></div>
+        <div id="ext-action" style="margin-top:10px;"></div>
+        <div id="ext-results"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="toggle-link" id="toggle-manual">+ Aggiungi un segnale tuo (senza IA)</button>
+      <div class="manual-form" id="manual-form" hidden>
+        <div class="field"><label>Lente</label>
+          <select id="m-lens">
+            <option value="sociale">Sociale</option>
+            <option value="tecnologico">Tecnologico</option>
+            <option value="antropologico">Antropologico</option>
+            <option value="economico">Economico</option>
+          </select>
+        </div>
+        <div class="field"><label>Orizzonte</label>
+          <select id="m-horizon">
+            <option value="h1">2028 · Prossimo passo</option>
+            <option value="h2" selected>2032 · Salto</option>
+            <option value="h3">2040 · Rottura</option>
+          </select>
+        </div>
+        <div class="field"><label>Ancoraggio</label><select id="m-anchor"></select></div>
+        <div class="field"><label>Titolo</label><input type="text" id="m-title" placeholder="Titolo del segnale"></div>
+        <div class="field"><label>Scenario</label><textarea id="m-scenario" placeholder="Descrivi il what-if in 2-4 frasi"></textarea></div>
+        <div class="field"><label>Domanda per la stanza</label><input type="text" id="m-room" placeholder="Domanda provocatoria per i partecipanti"></div>
+        <div class="field"><label>Tensione</label><input type="text" id="m-tension" placeholder="Implicazione concreta per il progetto"></div>
+        <button class="btn btn-primary" id="btn-manual-add">Aggiungi all'oracolo</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="feed-head">
+        <div class="tabs">
+          <button class="tab active" data-filter="all">Tutti i segnali</button>
+          <button class="tab" data-filter="pinned">Fissati</button>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--lens-sociale)"></i>Sociale</span>
+          <span><i style="background:var(--lens-tecnologico)"></i>Tecnologico</span>
+          <span><i style="background:var(--lens-antropologico)"></i>Antropologico</span>
+          <span><i style="background:var(--lens-economico)"></i>Economico</span>
+        </div>
+      </div>
+
+      <div id="ghost-slot"></div>
+      <div class="feed" id="feed"></div>
+      <div class="empty" id="empty-state" hidden>Nessun segnale ancora per questo progetto. Scegli lente, orizzonte e ancoraggio, poi premi "Genera segnale".</div>
+
+      <div class="synth-box" id="synth-box" hidden>
+        <h4>◆ Sintesi dei segnali fissati</h4>
+        <p id="synth-text"></p>
+        <button class="btn btn-ghost" id="btn-synth">Aggiorna sintesi</button>
+      </div>
+      <div id="synth-cta" style="margin-top:22px;"></div>
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-title">Progetti</h3>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+
+  // ============================================================
+  // Universal lenses & horizons — apply to any innovation project
+  // ============================================================
+  var LENS = {
+    sociale:        {label:"Sociale",        color:"var(--lens-sociale)"},
+    tecnologico:    {label:"Tecnologico",    color:"var(--lens-tecnologico)"},
+    antropologico:  {label:"Antropologico",  color:"var(--lens-antropologico)"},
+    economico:      {label:"Economico",      color:"var(--lens-economico)"}
+  };
+  var HORIZON = {
+    h1: "2028 · Prossimo passo",
+    h2: "2032 · Salto",
+    h3: "2040 · Rottura"
+  };
+
+  function uid(){ return "x" + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function slugify(s){
+    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
+      .replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"").slice(0,40) || "progetto";
+  }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // ============================================================
+  // Default seed project — The Thrive Hub (Alpha Design Labs)
+  // ============================================================
+  function defaultThriveHub(){
+    return {
+      id: "thrive-hub",
+      name: "The Thrive Hub",
+      tagline: "Alpha Design Labs · EssilorLuxottica",
+      vision: "\"Non migliora solo come le persone vedono, ma come vivono.\" Ambizione: essere il vision & healthcare provider più empowering, che permette a ogni cliente e paziente di \"thrive for life\", unendo med-tech leader di settore, eyewear iconico e wearable tech in un ambiente calmo e collaborativo. Pilastri: ispirazione emotiva che accompagna il \"lifetime journey of becoming\"; cura empatica che genera fiducia e calma sensoriale; personalizzazione intelligente che legge il contesto unico di ogni persona per aprirle nuovi percorsi di vita.",
+      groups: [
+        {id:"principi", label:"Principi di esperienza", items:[
+          {id:"p1", label:"01 · Lead with accessible expertise"},
+          {id:"p2", label:"02 · See the person, serve the vision"},
+          {id:"p3", label:"03 · Fold care into every interaction"},
+          {id:"p4", label:"04 · Celebrate momentum to fuel confidence"},
+          {id:"p5", label:"05 · Earn trust, never assume it"},
+          {id:"p6", label:"06 · Pair intelligence with reassurance"}
+        ]},
+        {id:"journey", label:"Journey del cliente", items:[
+          {id:"j1", label:"Discover"}, {id:"j2", label:"Arrive"}, {id:"j3", label:"Receive"},
+          {id:"j4", label:"Care"}, {id:"j5", label:"Explore"}, {id:"j6", label:"Purchase"}, {id:"j7", label:"Integrate"}
+        ]},
+        {id:"signature", label:"Signature Experiences", items:[
+          {id:"se1", label:"Tap to Unlock Personalization"},
+          {id:"se2", label:"Friendly Guide for Kids"},
+          {id:"se3", label:"Holistic Test & Triage"},
+          {id:"se4", label:"Guided Browsing"},
+          {id:"se5", label:"In-Situ Lens Simulation"},
+          {id:"se6", label:"Wellness Cocoons"},
+          {id:"se7", label:"Super App Companion"}
+        ]},
+        {id:"spatial", label:"Spatial Building Blocks", items:[
+          {id:"sb1", label:"Lounge Area"}, {id:"sb2", label:"Browsing Zone"},
+          {id:"sb3", label:"Wellness Cocoons"}, {id:"sb4", label:"Consultation Spaces"},
+          {id:"sb5", label:"Test & Treatment Spaces"}, {id:"sb6", label:"In-Situ Space"},
+          {id:"sb7", label:"Learning Hub"}, {id:"sb8", label:"Kids Zone"}
+        ]}
+      ]
+    };
+  }
+
+  function exampleSignalsFor(projectId){
+    if (projectId !== "thrive-hub") return [];
+    return [
+      {
+        isExample:true, source:"ai", projectId:"thrive-hub",
+        lens:"tecnologico", horizon:"h2", anchor:"signature::se5", anchorLabel:"Signature Experiences · In-Situ Lens Simulation",
+        title:"La lente si prova prima di esistere",
+        scenario:"Display a light-field e gemelli digitali del volto rendono la simulazione ottica indistinguibile dal riflesso reale: il cliente \"indossa\" virtualmente una montatura ancora in produzione, per settimane, prima di ordinarla fisicamente. Il momento dell'acquisto si sposta dal negozio al periodo di convivenza con l'oggetto virtuale.",
+        roomQuestion:"Se In-Situ Lens Simulation diventa così fedele da sostituire la prova fisica per settimane, cosa resta da fare in negozio il giorno del ritiro?",
+        tension:"Il valore percepito del punto vendita si sposta da luogo della decisione a luogo della conferma e della cura.",
+        createdAt: new Date(Date.now()-1000*60*42).toISOString(), pinned:false
+      },
+      {
+        isExample:true, source:"ai", projectId:"thrive-hub",
+        lens:"economico", horizon:"h1", anchor:"spatial::sb3", anchorLabel:"Spatial Building Blocks · Wellness Cocoons",
+        title:"Il benessere si paga in abbonamento",
+        scenario:"Gli assicuratori sanitari iniziano a rimborsare screening visivi preventivi solo se effettuati in percorsi certificati wellness, spostando parte del conto dal singolo acquisto al canone ricorrente. I Wellness Cocoons diventano un asset assicurativo, non solo esperienziale.",
+        roomQuestion:"Se una parte della Wellness Cocoon fosse rimborsata da un'assicurazione, chi altro si siede al tavolo del design?",
+        tension:"Introdurre un terzo pagante accanto a cliente e brand crea vincoli di reportistica clinica che il layer Dati dell'esperienza deve prevedere fin da ora.",
+        createdAt: new Date(Date.now()-1000*60*95).toISOString(), pinned:false
+      }
+    ];
+  }
+
+  // ============================================================
+  // State
+  // ============================================================
+  var state = {
+    projects: {},            // id -> profile
+    activeProjectId: null,
+    lens: "sociale",
+    horizon: "h2",
+    anchor: "vision",
+    filter: "all",
+    signals: [],
+    generating: false,
+    mcpStatus: null,     // {Exa:bool, Tavily:bool, Firecrawl:bool} once checked
+    webSignals: [],       // [{source,title,url,snippet}]
+    webLoading: false,
+    useWebGrounding: false
+  };
+  var db = null, sampleFn = null, dbMode = false, mcpFn = null;
+
+  var SOURCE_SERVERS = [
+    {server:"Exa", tool:"web_search_exa"},
+    {server:"Tavily", tool:"tavily_search"},
+    {server:"Firecrawl", tool:"firecrawl_search"}
+  ];
+
+  function activeProfile(){
+    return state.projects[state.activeProjectId] || null;
+  }
+
+  // Flattened anchor map for the ACTIVE project: key -> {label, groupLabel}
+  function buildAnchorMap(profile){
+    var map = {};
+    if (!profile) return map;
+    map["vision"] = profile.name + " — Visione & Ambizione" + (profile.tagline ? " (" + profile.tagline + ")" : "");
+    (profile.groups || []).forEach(function(g){
+      (g.items || []).forEach(function(it){
+        map[g.id + "::" + it.id] = g.label + " · " + it.label;
+      });
+    });
+    return map;
+  }
+
+  function buildProjectContext(profile){
+    var lines = [
+      "PROGETTO DI INNOVAZIONE: " + profile.name + (profile.tagline ? " — " + profile.tagline : ""),
+      "",
+      "VISIONE / AMBIZIONE: " + profile.vision
+    ];
+    (profile.groups || []).forEach(function(g){
+      lines.push("");
+      lines.push(g.label.toUpperCase() + ": " + (g.items||[]).map(function(it){return it.label;}).join(" · "));
+    });
+    return lines.join("\n");
+  }
+
+  // ============================================================
+  // Helpers (notice, time)
+  // ============================================================
+  function fmtTime(iso){
+    try{
+      var d = new Date(iso);
+      return d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"}) + " · " + d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});
+    }catch(e){ return ""; }
+  }
+  function showNotice(msg, isWarn){
+    var box = document.getElementById("sample-notice");
+    box.innerHTML = "";
+    if (!msg) return;
+    box.appendChild(el("div", "notice" + (isWarn ? " warn" : ""), msg));
+  }
+
+  // ============================================================
+  // Lens + horizon controls (static, universal)
+  // ============================================================
+  var lensGrid = document.getElementById("lens-grid");
+  Object.keys(LENS).forEach(function(key){
+    var b = el("button", "lens-btn" + (key === state.lens ? " active" : ""));
+    b.style.setProperty("--lens-color", LENS[key].color);
+    var dot = el("span", "dot"); dot.style.background = LENS[key].color;
+    b.appendChild(dot);
+    b.appendChild(document.createTextNode(LENS[key].label));
+    b.addEventListener("click", function(){
+      state.lens = key;
+      Array.prototype.forEach.call(lensGrid.children, function(c){ c.classList.remove("active"); });
+      b.classList.add("active");
+    });
+    b.dataset.key = key;
+    lensGrid.appendChild(b);
+  });
+
+  var horizonSeg = document.getElementById("horizon-seg");
+  Object.keys(HORIZON).forEach(function(key){
+    var b = el("button", key === state.horizon ? "active" : "", HORIZON[key]);
+    b.addEventListener("click", function(){
+      state.horizon = key;
+      Array.prototype.forEach.call(horizonSeg.children, function(c){ c.classList.remove("active"); });
+      b.classList.add("active");
+    });
+    horizonSeg.appendChild(b);
+  });
+
+  // ============================================================
+  // Anchor select (rebuilt whenever the active project changes)
+  // ============================================================
+  function fillAnchorSelect(selectEl, profile, selectedKey){
+    selectEl.innerHTML = "";
+    var visOpt = document.createElement("option");
+    visOpt.value = "vision"; visOpt.textContent = "Visione & Ambizione — " + profile.name;
+    if (selectedKey === "vision") visOpt.selected = true;
+    var visGroup = document.createElement("optgroup"); visGroup.label = "Visione";
+    visGroup.appendChild(visOpt);
+    selectEl.appendChild(visGroup);
+    (profile.groups||[]).forEach(function(g){
+      var og = document.createElement("optgroup");
+      og.label = g.label;
+      (g.items||[]).forEach(function(it){
+        var key = g.id + "::" + it.id;
+        var opt = document.createElement("option");
+        opt.value = key; opt.textContent = it.label;
+        if (key === selectedKey) opt.selected = true;
+        og.appendChild(opt);
+      });
+      selectEl.appendChild(og);
+    });
+  }
+  var anchorSelect = document.getElementById("anchor-select");
+  var mAnchor = document.getElementById("m-anchor");
+  anchorSelect.addEventListener("change", function(){ state.anchor = anchorSelect.value; });
+
+  function refreshAnchorUI(){
+    var profile = activeProfile();
+    if (!profile) return;
+    if (!buildAnchorMap(profile)[state.anchor]) state.anchor = "vision";
+    fillAnchorSelect(anchorSelect, profile, state.anchor);
+    fillAnchorSelect(mAnchor, profile, "vision");
+  }
+
+  document.getElementById("toggle-manual").addEventListener("click", function(){
+    var f = document.getElementById("manual-form");
+    f.hidden = !f.hidden;
+    this.textContent = f.hidden ? "+ Aggiungi un segnale tuo (senza IA)" : "– Chiudi il modulo manuale";
+  });
+
+  // ============================================================
+  // Project bar + rendering
+  // ============================================================
+  function renderProjectBar(){
+    var profile = activeProfile();
+    document.getElementById("project-name").textContent = profile ? profile.name : "—";
+    document.getElementById("project-tagline").textContent = profile ? (profile.tagline || "") : "";
+    document.getElementById("project-ico").textContent = profile ? profile.name.trim().charAt(0).toUpperCase() : "?";
+  }
+
+  function renderStats(){
+    var pid = state.activeProjectId;
+    var mine = state.signals.filter(function(s){ return (s.projectId||"thrive-hub") === pid; });
+    document.getElementById("stat-total").textContent = mine.length;
+    document.getElementById("stat-pinned").textContent = mine.filter(function(s){return s.pinned;}).length;
+  }
+
+  function buildCard(s){
+    var card = el("div", "card" + (s.isExample ? " example" : ""));
+    card.dataset.id = s.id;
+
+    var chips = el("div", "chips");
+    var lensChip = el("span", "chip lens", LENS[s.lens] ? LENS[s.lens].label : s.lens);
+    lensChip.style.background = LENS[s.lens] ? LENS[s.lens].color : "var(--muted)";
+    chips.appendChild(lensChip);
+    chips.appendChild(el("span", "chip", HORIZON[s.horizon] || s.horizon));
+    chips.appendChild(el("span", "chip", s.anchorLabel || ""));
+    if (s.isExample) chips.appendChild(el("span", "chip example", "Esempio"));
+    if (s.source === "manual") chips.appendChild(el("span", "chip", "aggiunto a mano"));
+    card.appendChild(chips);
+
+    card.appendChild(el("h3", null, s.title));
+    card.appendChild(el("p", "scenario", s.scenario));
+
+    if (s.roomQuestion){
+      var rq = el("div", "room-q");
+      rq.appendChild(el("span", "lbl", "Domanda per la stanza"));
+      rq.appendChild(el("p", null, "“" + s.roomQuestion + "”"));
+      card.appendChild(rq);
+    }
+    if (s.tension){
+      var t = el("p", "tension");
+      t.appendChild(el("b", null, "Tensione — "));
+      t.appendChild(document.createTextNode(s.tension));
+      card.appendChild(t);
+    }
+
+    var foot = el("div", "card-foot");
+    foot.appendChild(el("span", "meta-time", fmtTime(s.createdAt)));
+    var actions = el("div", "card-actions");
+
+    var pinBtn = el("button", "icon-btn" + (s.pinned ? " pinned" : ""));
+    pinBtn.title = s.pinned ? "Rimuovi dai fissati" : "Fissa questo segnale";
+    pinBtn.innerHTML = "📌";
+    pinBtn.addEventListener("click", function(){ togglePin(s.id, !!s.pinned); });
+    actions.appendChild(pinBtn);
+
+    var delBtn = el("button", "icon-btn danger");
+    delBtn.title = "Elimina";
+    delBtn.innerHTML = "✕";
+    delBtn.addEventListener("click", function(){ deleteSignal(s.id); });
+    actions.appendChild(delBtn);
+
+    foot.appendChild(actions);
+    card.appendChild(foot);
+    return card;
+  }
+
+  function render(){
+    renderProjectBar();
+    var pid = state.activeProjectId;
+    var feed = document.getElementById("feed");
+    feed.innerHTML = "";
+    var list = state.signals
+      .filter(function(s){ return (s.projectId || "thrive-hub") === pid; })
+      .slice().sort(function(a,b){ return (b.createdAt||"").localeCompare(a.createdAt||""); });
+    if (state.filter === "pinned") list = list.filter(function(s){ return s.pinned; });
+    document.getElementById("empty-state").hidden = list.length > 0;
+    list.forEach(function(s){ feed.appendChild(buildCard(s)); });
+    renderStats();
+
+    var synthBox = document.getElementById("synth-box");
+    var pinnedCount = state.signals.filter(function(s){ return s.pinned && (s.projectId||"thrive-hub")===pid; }).length;
+    document.getElementById("synth-cta").innerHTML = "";
+    if (pinnedCount >= 2 && sampleFn){
+      if (synthBox.hidden && !synthBox.dataset.everShown){
+        var cta = el("button", "btn btn-ghost", "◆ Leggi una sintesi dei " + pinnedCount + " segnali fissati");
+        cta.addEventListener("click", function(){ runSynthesis(); });
+        document.getElementById("synth-cta").appendChild(cta);
+      }
+    }
+  }
+
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("active"); });
+      tab.classList.add("active");
+      state.filter = tab.dataset.filter;
+      render();
+    });
+  });
+
+  // ============================================================
+  // Store abstraction — signals (db capability, or local fallback)
+  // ============================================================
+  function addSignalToStore(data){
+    data.createdAt = new Date().toISOString();
+    data.pinned = false;
+    data.projectId = state.activeProjectId;
+    if (dbMode){
+      return db.collection("segnali").add(data).catch(function(e){
+        showNotice("Non sono riuscito a salvare il segnale (" + e.code + "). Resta visibile solo in questa scheda.", true);
+        data.id = uid();
+        state.signals.unshift(data);
+        render();
+      });
+    } else {
+      data.id = uid();
+      state.signals.unshift(data);
+      render();
+      return Promise.resolve();
+    }
+  }
+  function togglePin(id, current){
+    if (dbMode){
+      db.doc("segnali/" + id).update({pinned: !current}).catch(function(){});
+    } else {
+      var s = state.signals.find(function(x){ return x.id === id; });
+      if (s){ s.pinned = !current; render(); }
+    }
+  }
+  function deleteSignal(id){
+    if (dbMode){
+      db.doc("segnali/" + id).delete().catch(function(){});
+    } else {
+      state.signals = state.signals.filter(function(x){ return x.id !== id; });
+      render();
+    }
+  }
+
+  // ============================================================
+  // Ghost (streaming) card
+  // ============================================================
+  function showGhost(){
+    var slot = document.getElementById("ghost-slot");
+    slot.innerHTML = "";
+    var g = el("div", "ghost");
+    var pulse = el("span", "pulse");
+    var col = el("div");
+    col.appendChild(el("div", null, "L'oracolo sta captando un segnale…"));
+    var pre = el("pre"); pre.id = "ghost-pre";
+    col.appendChild(pre);
+    g.appendChild(pulse); g.appendChild(col);
+    slot.appendChild(g);
+  }
+  function updateGhost(text){
+    var pre = document.getElementById("ghost-pre");
+    if (pre) pre.textContent = text.slice(-500);
+  }
+  function clearGhost(){ document.getElementById("ghost-slot").innerHTML = ""; }
+
+  // ============================================================
+  // External sources — Exa, Tavily, Firecrawl via the mcp capability
+  // ============================================================
+  var LENS_EN = {
+    sociale: "social and cultural",
+    tecnologico: "technological",
+    antropologico: "anthropological and behavioral",
+    economico: "economic and business"
+  };
+
+  function linkIfHttps(url){
+    if (typeof url === "string" && /^https:\/\//.test(url)) return url;
+    return null;
+  }
+
+  function parseExaPayload(result){
+    var text = result && result.payload;
+    if (typeof text !== "string") { try { text = JSON.stringify(text); } catch(e){ text = String(text||""); } }
+    var out = [];
+    text.split(/\n\n---\n\n/).forEach(function(block){
+      var titleM = block.match(/^Title:\s*(.+)$/m);
+      var urlM = block.match(/^URL:\s*(.+)$/m);
+      var hiM = block.match(/Highlights:\s*([\s\S]*)/);
+      if (!titleM || !urlM) return;
+      var snippet = "";
+      if (hiM){
+        snippet = hiM[1].split("\n").map(function(l){ return l.replace(/^#+\s*/,"").trim(); }).filter(Boolean)[0] || "";
+      }
+      out.push({source:"Exa", title: titleM[1].trim(), url: urlM[1].trim(), snippet: snippet.slice(0,220)});
+    });
+    return out.slice(0,4);
+  }
+  function parseTavilyPayload(result){
+    var p = result && result.payload;
+    var arr = (p && p.results) || [];
+    return arr.slice(0,4).map(function(r){
+      return {source:"Tavily", title: r.title||"(senza titolo)", url: r.url||"", snippet: String(r.content||"").slice(0,220)};
+    });
+  }
+  function parseFirecrawlPayload(result){
+    var p = result && result.payload;
+    var arr = (p && p.data && p.data.web) || [];
+    return arr.slice(0,4).map(function(r){
+      return {source:"Firecrawl", title: r.title||"(senza titolo)", url: r.url||"", snippet: String(r.description||"").slice(0,220)};
+    });
+  }
+  var MCP_PARSERS = {Exa: parseExaPayload, Tavily: parseTavilyPayload, Firecrawl: parseFirecrawlPayload};
+
+  function mcpErrorCopy(server, code){
+    switch(code){
+      case "needs_reauth": return server + ": la connessione è scaduta, riconnettila in claude.ai → Impostazioni → Connettori.";
+      case "server_not_connected": return server + ": non è collegato al tuo account.";
+      case "selection_required": return server + ": hai più connettori con questo nome, sceglilo in claude.ai.";
+      case "blocked_by_policy": return server + ": bloccato dalle policy della tua organizzazione.";
+      case "approval_required": return server + ": richiede un'approvazione non ancora supportata qui.";
+      case "server_unavailable": return server + ": momentaneamente irraggiungibile, riprova tra poco.";
+      default: return server + ": richiesta non riuscita (" + code + ").";
+    }
+  }
+
+  function refreshMcpStatus(){
+    if (!mcpFn){ renderExtPanel(); return; }
+    mcpFn.listTools().then(function(res){
+      var byName = {};
+      (res.servers||[]).forEach(function(s){ byName[s.server] = true; });
+      state.mcpStatus = {
+        Exa: !!byName.Exa, Tavily: !!byName.Tavily, Firecrawl: !!byName.Firecrawl
+      };
+      renderExtPanel();
+    }).catch(function(){ state.mcpStatus = {Exa:true,Tavily:true,Firecrawl:true}; renderExtPanel(); });
+  }
+
+  function buildWebQuery(profile, lensKey, anchorKey){
+    var anchorLabel = buildAnchorMap(profile)[anchorKey] || profile.name;
+    return profile.name + " — " + anchorLabel + ": emerging " + (LENS_EN[lensKey]||"") + " trends and real-world signals shaping the next few years";
+  }
+
+  function fetchWebSignals(){
+    var profile = activeProfile();
+    if (!mcpFn || !profile) return;
+    state.webLoading = true; renderExtPanel();
+    var query = buildWebQuery(profile, state.lens, state.anchor);
+    var objective = "Trovare segnali recenti, concreti e citabili (notizie, dati, casi reali) utili a radicare uno scenario futuro per un workshop di innovazione su \"" + profile.name + "\".";
+    var calls = [
+      mcpFn.callTool("Exa", "web_search_exa", {query: query, objective: objective, numResults: 4}).then(function(r){ return {ok:true, items: parseExaPayload(r)}; }).catch(function(e){ return {ok:false, server:"Exa", code: e.code}; }),
+      mcpFn.callTool("Tavily", "tavily_search", {query: query, search_depth:"advanced", max_results: 4}).then(function(r){ return {ok:true, items: parseTavilyPayload(r)}; }).catch(function(e){ return {ok:false, server:"Tavily", code: e.code}; }),
+      mcpFn.callTool("Firecrawl", "firecrawl_search", {query: query, objective: objective, limit: 4}).then(function(r){ return {ok:true, items: parseFirecrawlPayload(r)}; }).catch(function(e){ return {ok:false, server:"Firecrawl", code: e.code}; })
+    ];
+    Promise.all(calls).then(function(results){
+      state.webLoading = false;
+      var items = [];
+      var errors = [];
+      results.forEach(function(r){
+        if (r.ok) items = items.concat(r.items);
+        else errors.push(mcpErrorCopy(r.server, r.code));
+      });
+      state.webSignals = items;
+      state.useWebGrounding = items.length > 0;
+      renderExtPanel(errors);
+    });
+  }
+
+  function renderExtPanel(errors){
+    var intro = document.getElementById("ext-intro");
+    var statusBox = document.getElementById("ext-status");
+    var actionBox = document.getElementById("ext-action");
+    var resultsBox = document.getElementById("ext-results");
+    statusBox.innerHTML = ""; actionBox.innerHTML = ""; resultsBox.innerHTML = "";
+
+    if (!mcpFn){
+      intro.textContent = "Collega Exa, Tavily o Firecrawl al tuo account claude.ai per portare segnali reali dal web dentro ogni scenario.";
+      SOURCE_SERVERS.forEach(function(s){ statusBox.appendChild(el("span", "src-tag", s.server)); });
+      return;
+    }
+    intro.textContent = "Porta segnali reali dal web dentro il prossimo scenario, dalle tue fonti collegate.";
+    SOURCE_SERVERS.forEach(function(s){
+      var known = state.mcpStatus && state.mcpStatus[s.server];
+      var tag = el("span", "src-tag" + (known ? " ok" : ""));
+      tag.appendChild(el("span","dot"));
+      tag.appendChild(document.createTextNode(s.server));
+      statusBox.appendChild(tag);
+    });
+
+    var btn = el("button", "btn btn-ghost btn-sm", state.webLoading ? "Cerco segnali…" : "🔎 Cerca segnali dal web");
+    btn.disabled = state.webLoading;
+    btn.addEventListener("click", fetchWebSignals);
+    actionBox.appendChild(btn);
+
+    if (errors && errors.length){
+      errors.forEach(function(msg){ resultsBox.appendChild(el("p", null, "⚠ " + msg)); });
+    }
+
+    if (state.webSignals.length){
+      var checkRow = el("label", "ext-check");
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = state.useWebGrounding;
+      cb.addEventListener("change", function(){ state.useWebGrounding = cb.checked; });
+      checkRow.appendChild(cb);
+      checkRow.appendChild(document.createTextNode("Usa questi segnali nel prossimo \"Genera segnale\""));
+      resultsBox.appendChild(checkRow);
+
+      state.webSignals.forEach(function(hit){
+        var row = el("div", "web-hit");
+        var head = el("div", "wh-head");
+        head.appendChild(el("b", null, hit.title));
+        head.appendChild(el("span", "wh-src", hit.source));
+        row.appendChild(head);
+        if (hit.snippet) row.appendChild(el("p", null, hit.snippet));
+        var safe = linkIfHttps(hit.url);
+        if (safe){
+          var a = document.createElement("a"); a.href = safe; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = safe;
+          row.appendChild(a);
+        }
+        resultsBox.appendChild(row);
+      });
+    }
+  }
+
+  // ============================================================
+  // Prompting — grounded in the ACTIVE project profile
+  // ============================================================
+  function scenarioPrompt(profile, lensKey, horizonKey, anchorKey, customQuestion){
+    var lensLabel = LENS[lensKey].label;
+    var horizonLabel = HORIZON[horizonKey];
+    var anchorLabel = buildAnchorMap(profile)[anchorKey] || profile.name;
+    var lines = [
+      "Sei un futurologo specialistico che affianca in tempo reale i workshop di design thinking del progetto \"" + profile.name + "\".",
+      "",
+      buildProjectContext(profile),
+      "",
+      "COMPITO: genera UN SOLO scenario \"what if\" per stimolare la discussione in sala, visto attraverso la lente " + lensLabel + ", con orizzonte temporale " + horizonLabel + ", ancorato a " + anchorLabel + " del progetto."
+    ];
+    if (customQuestion){
+      lines.push("Il facilitatore vuole in particolare esplorare questa domanda: \"" + customQuestion + "\"");
+    }
+    if (state.useWebGrounding && state.webSignals.length){
+      lines.push("");
+      lines.push("SEGNALI REALI RACCOLTI DAL WEB IN QUESTO MOMENTO (usa almeno uno di questi come aggancio concreto, citandolo nello scenario senza inventare URL):");
+      state.webSignals.forEach(function(hit){
+        lines.push("- [" + hit.source + "] " + hit.title + (hit.snippet ? " — " + hit.snippet : ""));
+      });
+    }
+    lines.push("");
+    lines.push("Lo scenario deve essere concreto, radicato in tendenze reali (non fantascienza gratuita), specifico per il settore e il contesto di questo progetto — mai un what-if generico applicabile a qualsiasi settore.");
+    lines.push("");
+    lines.push("Rispondi SOLO con un oggetto JSON con questa forma esatta, in italiano:");
+    lines.push("{\"title\": \"titolo ad effetto, max 8 parole\", \"scenario\": \"2-4 frasi che descrivono il cambiamento di contesto\", \"roomQuestion\": \"una domanda provocatoria da porre ai partecipanti, riferita esplicitamente a " + anchorLabel + "\", \"tension\": \"una frase che nomina la tensione o implicazione concreta per quell'elemento del progetto\"}");
+    return lines.join("\n");
+  }
+
+  function synthesisPrompt(profile, list){
+    var bullets = list.map(function(s){
+      return "- [" + LENS[s.lens].label + " · " + HORIZON[s.horizon] + "] " + s.title + ": " + s.scenario + (s.tension ? " (Tensione: " + s.tension + ")" : "");
+    }).join("\n");
+    return [
+      "Sei il futurologo specialistico del progetto \"" + profile.name + "\".",
+      "",
+      buildProjectContext(profile),
+      "",
+      "Il team ha fissato questi segnali durante il workshop:",
+      bullets,
+      "",
+      "Scrivi una sintesi di 4-6 frasi in italiano che li legga come un insieme: i pattern trasversali, la tensione più urgente su cui il team dovrebbe decidere ora, e un consiglio pratico per la progettazione. Prosa scorrevole, niente elenchi puntati, senza ripetere i singoli scenari parola per parola."
+    ].join("\n");
+  }
+
+  // ============================================================
+  // Generation flow
+  // ============================================================
+  function setGenerating(v){
+    state.generating = v;
+    document.getElementById("btn-generate").disabled = v;
+    document.getElementById("btn-surprise").disabled = v;
+  }
+
+  function handleSampleError(e){
+    switch(e.code){
+      case "not_granted":
+        sampleFn = null; showNotice("Hai scelto di non usare Claude in questa pagina: la generazione assistita resta disattivata per questa sessione. Puoi comunque aggiungere segnali a mano.", true);
+        break;
+      case "sampling_disabled":
+      case "not_declared":
+      case "capability_disabled":
+      case "capability_removed":
+        sampleFn = null; showNotice("La generazione assistita da Claude non è disponibile qui. Puoi comunque aggiungere segnali a mano.", true);
+        break;
+      case "rate_limited":
+        showNotice("Troppe richieste ravvicinate — riprova tra qualche secondo.", true); break;
+      case "invalid_json":
+        showNotice("La risposta non era nel formato atteso. Riprova a generare.", true); break;
+      case "refused":
+        showNotice("Claude ha declinato questa combinazione. Prova un'altra lente o un altro ancoraggio.", true); break;
+      case "empty_completion":
+        showNotice("Nessuna risposta generata. Prova a semplificare la domanda per l'oracolo.", true); break;
+      case "cancelled":
+        break;
+      case "prompt_too_large":
+        showNotice("La domanda per l'oracolo è troppo lunga: accorciala.", true); break;
+      default:
+        showNotice("Problema temporaneo nel generare il segnale. Riprova.", true);
+    }
+  }
+
+  function generateSignal(lensKey, horizonKey, anchorKey, customQuestion){
+    var profile = activeProfile();
+    if (!profile) return;
+    if (!sampleFn){
+      showNotice("La generazione assistita da Claude non è disponibile in questa vista. Usa \"Aggiungi un segnale tuo\" qui sotto.", true);
+      return;
+    }
+    showNotice("");
+    setGenerating(true);
+    showGhost();
+    var prompt = scenarioPrompt(profile, lensKey, horizonKey, anchorKey, customQuestion);
+    sampleFn.json(prompt, {
+      modelTier: "default",
+      cache: false,
+      onText: function(u){ updateGhost(u.text); }
+    }).then(function(data){
+      clearGhost();
+      setGenerating(false);
+      var anchorLabel = buildAnchorMap(profile)[anchorKey];
+      addSignalToStore({
+        lens: lensKey, horizon: horizonKey, anchor: anchorKey, anchorLabel: anchorLabel,
+        customQuestion: customQuestion || "",
+        title: String((data && data.title) || "Segnale senza titolo"),
+        scenario: String((data && data.scenario) || ""),
+        roomQuestion: String((data && data.roomQuestion) || ""),
+        tension: String((data && data.tension) || ""),
+        isExample: false, source: "ai"
+      });
+    }).catch(function(e){
+      clearGhost();
+      setGenerating(false);
+      handleSampleError(e);
+    });
+  }
+
+  document.getElementById("btn-generate").addEventListener("click", function(){
+    var q = document.getElementById("custom-question").value.trim();
+    generateSignal(state.lens, state.horizon, state.anchor, q);
+  });
+
+  document.getElementById("btn-surprise").addEventListener("click", function(){
+    var profile = activeProfile();
+    if (!profile) return;
+    var anchorKeys = Object.keys(buildAnchorMap(profile));
+    var lensKey = pick(Object.keys(LENS));
+    var horizonKey = pick(Object.keys(HORIZON));
+    var anchorKey = pick(anchorKeys);
+    state.lens = lensKey; state.horizon = horizonKey; state.anchor = anchorKey;
+    Array.prototype.forEach.call(lensGrid.children, function(c){ c.classList.toggle("active", c.dataset.key === lensKey); });
+    Array.prototype.forEach.call(horizonSeg.children, function(c,i){ c.classList.toggle("active", Object.keys(HORIZON)[i] === horizonKey); });
+    anchorSelect.value = anchorKey;
+    generateSignal(lensKey, horizonKey, anchorKey, "");
+  });
+
+  document.getElementById("btn-manual-add").addEventListener("click", function(){
+    var profile = activeProfile();
+    if (!profile) return;
+    var lensKey = document.getElementById("m-lens").value;
+    var horizonKey = document.getElementById("m-horizon").value;
+    var anchorKey = mAnchor.value;
+    var title = document.getElementById("m-title").value.trim();
+    var scenario = document.getElementById("m-scenario").value.trim();
+    if (!title || !scenario){ showNotice("Serve almeno un titolo e uno scenario per aggiungere un segnale.", true); return; }
+    addSignalToStore({
+      lens: lensKey, horizon: horizonKey, anchor: anchorKey, anchorLabel: buildAnchorMap(profile)[anchorKey],
+      title: title, scenario: scenario,
+      roomQuestion: document.getElementById("m-room").value.trim(),
+      tension: document.getElementById("m-tension").value.trim(),
+      isExample: false, source: "manual"
+    });
+    ["m-title","m-scenario","m-room","m-tension"].forEach(function(id){ document.getElementById(id).value=""; });
+  });
+
+  function runSynthesis(){
+    var profile = activeProfile();
+    if (!sampleFn || !profile) return;
+    var pid = state.activeProjectId;
+    var pinned = state.signals.filter(function(s){ return s.pinned && (s.projectId||"thrive-hub")===pid; });
+    if (pinned.length < 2) return;
+    var box = document.getElementById("synth-box");
+    var txt = document.getElementById("synth-text");
+    box.hidden = false; box.dataset.everShown = "1";
+    txt.textContent = "Sto leggendo i segnali fissati…";
+    var btn = document.getElementById("btn-synth");
+    btn.disabled = true;
+    sampleFn(synthesisPrompt(profile, pinned), {
+      modelTier: "default", cache: false,
+      onText: function(u){ txt.textContent = u.text; }
+    }).then(function(res){
+      txt.textContent = res.text;
+      btn.disabled = false;
+    }).catch(function(e){
+      btn.disabled = false;
+      if (e.text) txt.textContent = e.text;
+      handleSampleError(e);
+    });
+  }
+  document.getElementById("btn-synth").addEventListener("click", runSynthesis);
+
+  // ============================================================
+  // Project store (db capability, or local fallback)
+  // ============================================================
+  function saveProjectToStore(profile, isNew){
+    if (dbMode){
+      if (isNew) return db.collection("progetti").doc(profile.id).set(profile);
+      return db.doc("progetti/" + profile.id).set(profile);
+    } else {
+      state.projects[profile.id] = profile;
+      return Promise.resolve();
+    }
+  }
+  function deleteProjectFromStore(id){
+    if (dbMode){
+      return db.doc("progetti/" + id).delete();
+    } else {
+      delete state.projects[id];
+      return Promise.resolve();
+    }
+  }
+  function setActiveProjectStore(id){
+    state.activeProjectId = id;
+    if (dbMode){
+      db.doc("meta/attivo").set({projectId:id}).catch(function(){});
+    }
+    state.anchor = "vision";
+    refreshAnchorUI();
+    render();
+    closeModal();
+  }
+
+  // ============================================================
+  // Modal: project manager
+  // ============================================================
+  var overlay = document.getElementById("overlay");
+  var modalTitle = document.getElementById("modal-title");
+  var modalBody = document.getElementById("modal-body");
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function(e){ if (e.target === overlay) closeModal(); });
+  function closeModal(){ overlay.hidden = true; modalBody.innerHTML = ""; }
+  function openModal(title){ modalTitle.textContent = title; modalBody.innerHTML = ""; overlay.hidden = false; return modalBody; }
+
+  document.getElementById("btn-manage-projects").addEventListener("click", openProjectList);
+
+  function openProjectList(){
+    var body = openModal("I tuoi progetti di innovazione");
+    body.appendChild(el("p", "field-hint", "Ogni progetto ha una propria visione e propri gruppi di ancoraggio: cambia progetto per riusare lo stesso oracolo su un brief diverso, senza mescolare i segnali."));
+    Object.keys(state.projects).forEach(function(id){
+      var p = state.projects[id];
+      var row = el("div", "profile-row" + (id === state.activeProjectId ? " active" : ""));
+      var info = el("div", "info");
+      info.appendChild(el("b", null, p.name));
+      info.appendChild(el("span", null, (p.tagline ? p.tagline + " · " : "") + (p.groups||[]).length + " gruppi di ancoraggio"));
+      row.appendChild(info);
+      var actions = el("div", "row-actions");
+      if (id !== state.activeProjectId){
+        var activate = el("button", "btn btn-ghost btn-sm", "Attiva");
+        activate.addEventListener("click", function(){ setActiveProjectStore(id); });
+        actions.appendChild(activate);
+      }
+      var edit = el("button", "btn btn-ghost btn-sm", "Modifica");
+      edit.addEventListener("click", function(){ openProjectEditor(p); });
+      actions.appendChild(edit);
+      var dup = el("button", "btn btn-ghost btn-sm", "Duplica");
+      dup.addEventListener("click", function(){ openProjectEditor(null, p); });
+      actions.appendChild(dup);
+      if (Object.keys(state.projects).length > 1){
+        var del = el("button", "btn btn-danger btn-sm", "Elimina");
+        del.addEventListener("click", function(){
+          if (!confirm("Eliminare \"" + p.name + "\"? I segnali legati a questo progetto resteranno nel database ma non saranno più visibili.")) return;
+          deleteProjectFromStore(id).then(function(){
+            delete state.projects[id];
+            if (state.activeProjectId === id){
+              var remaining = Object.keys(state.projects)[0];
+              if (remaining) setActiveProjectStore(remaining);
+            }
+            openProjectList();
+          });
+        });
+        actions.appendChild(del);
+      }
+      row.appendChild(actions);
+      body.appendChild(row);
+    });
+    var newBtn = el("button", "btn btn-primary", "+ Nuovo progetto da zero");
+    newBtn.style.marginTop = "6px";
+    newBtn.addEventListener("click", function(){ openProjectEditor(null); });
+    body.appendChild(newBtn);
+  }
+
+  function openProjectEditor(existing, duplicateFrom){
+    var isNew = !existing;
+    var base = existing || duplicateFrom;
+    var draft = {
+      id: existing ? existing.id : null,
+      name: base ? (duplicateFrom ? base.name + " (copia)" : base.name) : "",
+      tagline: base ? base.tagline : "",
+      vision: base ? base.vision : "",
+      groups: base ? JSON.parse(JSON.stringify(base.groups || [])) : []
+    };
+    var body = openModal(existing ? "Modifica progetto" : (duplicateFrom ? "Nuovo progetto (da \"" + duplicateFrom.name + "\")" : "Nuovo progetto"));
+
+    var fName = el("div","field"); fName.appendChild(el("label",null,"Nome del progetto"));
+    var iName = document.createElement("input"); iName.type="text"; iName.value=draft.name; iName.placeholder="Es. Live Experience of the Future";
+    fName.appendChild(iName); body.appendChild(fName);
+
+    var fTag = el("div","field"); fTag.appendChild(el("label",null,"Tagline (opzionale)"));
+    var iTag = document.createElement("input"); iTag.type="text"; iTag.value=draft.tagline||""; iTag.placeholder="Es. Cliente · Programma";
+    fTag.appendChild(iTag); body.appendChild(fTag);
+
+    var fVis = el("div","field"); fVis.appendChild(el("label",null,"Visione / ambizione"));
+    var tVis = document.createElement("textarea"); tVis.value=draft.vision||""; tVis.style.minHeight="90px";
+    tVis.placeholder="Il paragrafo che inquadra l'ambizione del progetto: cosa cambia, per chi, con quale promessa.";
+    fVis.appendChild(tVis); body.appendChild(fVis);
+
+    var groupsWrap = el("div", "field"); groupsWrap.appendChild(el("label",null,"Gruppi di ancoraggio"));
+    body.appendChild(groupsWrap);
+
+    function renderGroups(){
+      var container = groupsWrap.querySelector(".groups-list");
+      if (container) container.remove();
+      container = el("div", "groups-list");
+      container.style.display="flex"; container.style.flexDirection="column"; container.style.gap="12px";
+      draft.groups.forEach(function(g, gi){
+        var card = el("div", "group-card");
+        var head = el("div", "gc-head");
+        var gLabel = document.createElement("input"); gLabel.type="text"; gLabel.value=g.label; gLabel.placeholder="Nome del gruppo, es. Formati di show";
+        gLabel.addEventListener("input", function(){ g.label = gLabel.value; });
+        head.appendChild(gLabel);
+        var rm = el("button", "mini-x", "✕"); rm.title="Rimuovi gruppo";
+        rm.addEventListener("click", function(){ draft.groups.splice(gi,1); renderGroups(); });
+        head.appendChild(rm);
+        card.appendChild(head);
+        (g.items||[]).forEach(function(it, ii){
+          var row = el("div", "item-row");
+          var inp = document.createElement("input"); inp.type="text"; inp.value=it.label; inp.placeholder="Voce, es. Palco immersivo";
+          inp.addEventListener("input", function(){ it.label = inp.value; });
+          row.appendChild(inp);
+          var rmi = el("button", "mini-x", "✕");
+          rmi.addEventListener("click", function(){ g.items.splice(ii,1); renderGroups(); });
+          row.appendChild(rmi);
+          card.appendChild(row);
+        });
+        var addItem = el("button", "btn btn-ghost btn-sm", "+ voce");
+        addItem.addEventListener("click", function(){ g.items = g.items||[]; g.items.push({id:uid(), label:""}); renderGroups(); });
+        card.appendChild(addItem);
+        container.appendChild(card);
+      });
+      groupsWrap.appendChild(container);
+    }
+    renderGroups();
+
+    var addGroup = el("button", "btn btn-ghost", "+ Aggiungi gruppo");
+    addGroup.addEventListener("click", function(){
+      draft.groups.push({id:uid(), label:"", items:[{id:uid(), label:""}]});
+      renderGroups();
+    });
+    body.appendChild(addGroup);
+
+    body.appendChild(el("p","field-hint","Esempio: per \"Live Experience of the Future\" potresti creare gruppi come “Formati di show”, “Tecnologie di palco”, “Momenti del pubblico” — del tutto diversi dalle categorie di un altro progetto."));
+
+    var saveRow = el("div", "btn-row"); saveRow.style.marginTop="6px";
+    var saveBtn = el("button", "btn btn-primary", isNew ? "Crea progetto" : "Salva modifiche");
+    saveRow.appendChild(saveBtn);
+    var backBtn = el("button", "btn btn-ghost", "Annulla");
+    backBtn.addEventListener("click", openProjectList);
+    saveRow.appendChild(backBtn);
+    body.appendChild(saveRow);
+
+    saveBtn.addEventListener("click", function(){
+      var name = iName.value.trim();
+      if (!name){ alert("Serve almeno un nome per il progetto."); return; }
+      draft.name = name;
+      draft.tagline = iTag.value.trim();
+      draft.vision = tVis.value.trim();
+      draft.groups = draft.groups
+        .map(function(g){
+          var cleanItems = (g.items||[]).map(function(it){ return {id:it.id, label:(it.label||"").trim()}; }).filter(function(it){ return it.label; });
+          return {id:g.id, label:(g.label||"").trim()||"Gruppo", items:cleanItems};
+        })
+        .filter(function(g){ return g.items.length > 0; });
+
+      if (isNew){
+        var baseId = slugify(name);
+        var finalId = baseId, n2 = 1;
+        while (state.projects[finalId]){ finalId = baseId + "-" + (++n2); }
+        draft.id = finalId;
+      }
+      state.projects[draft.id] = draft;
+      saveProjectToStore(draft, isNew).then(function(){
+        if (isNew) setActiveProjectStore(draft.id); else { refreshAnchorUI(); render(); openProjectList(); }
+      });
+    });
+  }
+
+  // ============================================================
+  // Init
+  // ============================================================
+  function localFallbackInit(){
+    var p = defaultThriveHub();
+    state.projects[p.id] = p;
+    state.activeProjectId = p.id;
+    state.signals = exampleSignalsFor(p.id).map(function(s){ s.id = uid(); return s; });
+    refreshAnchorUI();
+    render();
+  }
+
+  function init(){
+    renderExtPanel();
+    if (!window.claude || typeof window.claude.use !== "function"){
+      localFallbackInit();
+      showNotice("Versione dimostrativa: la generazione guidata dall’AI, il salvataggio condiviso dei segnali e la ricerca live dal web sono attivi nella versione dell'Oracolo aperta su Claude. Qui puoi leggere gli esempi e aggiungerne di tuoi a mano.", true);
+      return;
+    }
+    Promise.all([
+      window.claude.use("db").catch(function(){ return null; }),
+      window.claude.use("sample").catch(function(){ return null; }),
+      window.claude.use("mcp").catch(function(){ return null; })
+    ]).then(function(res){
+      db = res[0]; sampleFn = res[1]; mcpFn = res[2];
+      dbMode = !!db;
+
+      if (!sampleFn){
+        showNotice("La generazione assistita da Claude non è ancora attiva in questa vista. Puoi comunque aggiungere segnali a mano.", true);
+      }
+      refreshMcpStatus();
+
+      if (!dbMode){
+        localFallbackInit();
+        return;
+      }
+
+      var seedDone = false;
+      function maybeSeed(projectsEmpty){
+        if (seedDone) return;
+        seedDone = true;
+        if (!projectsEmpty) return;
+        db.doc("meta/progetti_seed").get().then(function(flag){
+          if (flag.exists) return;
+          db.doc("meta/progetti_seed").set({done:true});
+          var p = defaultThriveHub();
+          db.collection("progetti").doc(p.id).set(p).then(function(){
+            db.doc("meta/attivo").set({projectId:p.id});
+          });
+        }).catch(function(){});
+      }
+
+      db.collection("progetti").onSnapshot(function(snap){
+        var map = {};
+        snap.docs.forEach(function(d){ var v=d.data()||{}; v.id=d.id; map[d.id]=v; });
+        state.projects = map;
+        maybeSeed(snap.empty);
+        if (!state.activeProjectId && Object.keys(map).length){
+          state.activeProjectId = map["thrive-hub"] ? "thrive-hub" : Object.keys(map)[0];
+        }
+        refreshAnchorUI();
+        render();
+      }, function(err){
+        showNotice("Non riesco a leggere i progetti condivisi (" + err.code + "): uso una copia locale.", true);
+        localFallbackInit();
+      });
+
+      db.doc("meta/attivo").onSnapshot(function(snap){
+        var data = snap.data();
+        if (data && data.projectId && state.projects[data.projectId]){
+          state.activeProjectId = data.projectId;
+          refreshAnchorUI();
+          render();
+        }
+      });
+
+      db.collection("segnali").orderBy("createdAt","desc").limit(500).onSnapshot(function(snap){
+        state.signals = snap.docs.map(function(d){ var v=d.data()||{}; v.id=d.id; return v; });
+        render();
+      }, function(err){
+        showNotice("I segnali non verranno salvati in modo condiviso in questa vista (" + err.code + "): restano visibili solo qui.", true);
+      });
+    });
+  }
+
+  render();
+  init();
+})();
+</script>
+</body>
+</html>
